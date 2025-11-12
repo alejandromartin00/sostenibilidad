@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Duradero Home & Life - Guía de Sostenibilidad</title>
+
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Carga de la fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos personalizados -->
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      main {
+        flex-grow: 1;
+      }
+      /* Estilo para el enlace de navegación activo */
+      .nav-link.active {
+        font-weight: 600;
+        color: #059669; /* text-green-700 */
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800">
+    <!-- =========== Header & Navigation =========== -->
+    <header class="sticky top-0 bg-white shadow-md z-50">
+      <nav
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <!-- Logo -->
+        <a
+          href="#"
+          class="text-3xl font-bold text-green-700 nav-link"
+          data-page="home"
+        >
+          Duradero
+        </a>
+
+        <!-- Menú Desktop -->
+        <div class="hidden md:flex space-x-6">
+          <a
+            href="#"
+            class="nav-link text-gray-600 hover:text-green-700 transition duration-300"
+            data-page="home"
+            >Inicio</a
+          >
+          <a
+            href="#"
+            class="nav-link text-gray-600 hover:text-green-700 transition duration-300"
+            data-page="commitment"
+            >Compromiso</a
+          >
+          <a
+            href="#"
+            class="nav-link text-gray-600 hover:text-green-700 transition duration-300"
+            data-page="locator"
+            >Localizador</a
+          >
+          <a
+            href="#"
+            class="nav-link text-gray-600 hover:text-green-700 transition duration-300"
+            data-page="marketplace"
+            >Compra-Venta</a
+          >
+          <a
+            href="#"
+            class="nav-link text-gray-600 hover:text-green-700 transition duration-300"
+            data-page="impact"
+            >Impacto</a
+          >
+        </div>
+
+        <!-- Botón Menú Móvil -->
+        <button
+          id="menuButton"
+          class="md:hidden text-gray-700 focus:outline-none"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16m-7 6h7"
+            ></path>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Menú Móvil (Oculto por defecto) -->
+      <div id="mobileMenu" class="hidden md:hidden bg-white shadow-lg">
+        <a
+          href="#"
+          class="block py-3 px-6 text-gray-600 hover:bg-gray-100 nav-link"
+          data-page="home"
+          >Inicio</a
+        >
+        <a
+          href="#"
+          class="block py-3 px-6 text-gray-600 hover:bg-gray-100 nav-link"
+          data-page="commitment"
+          >Compromiso</a
+        >
+        <a
+          href="#"
+          class="block py-3 px-6 text-gray-600 hover:bg-gray-100 nav-link"
+          data-page="locator"
+          >Localizador</a
+        >
+        <a
+          href="#"
+          class="block py-3 px-6 text-gray-600 hover:bg-gray-100 nav-link"
+          data-page="marketplace"
+          >Compra-Venta</a
+        >
+        <a
+          href="#"
+          class="block py-3 px-6 text-gray-600 hover:bg-gray-100 nav-link"
+          data-page="impact"
+          >Impacto</a
+        >
+      </div>
+    </header>
+
+    <!-- =========== Main Content (Área de contenido dinámico) =========== -->
+    <main id="content-area" class="flex flex-col">
+      <!-- El contenido de la página se cargará aquí vía JS -->
+    </main>
+
+    <!-- =========== Footer =========== -->
+    <footer class="bg-gray-800 text-gray-300 py-12">
+      <div class="container mx-auto px-6 text-center">
+        <p>&copy; 2025 Duradero Home & Life. Todos los derechos reservados.</p>
+        <p class="text-sm mt-2">
+          Construyendo un futuro sostenible, un producto a la vez.
+        </p>
+      </div>
+    </footer>
+
+    <!-- =========== JavaScript =========== -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // --- Referencias al DOM ---
+        const contentArea = document.getElementById("content-area");
+        const menuButton = document.getElementById("menuButton");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        // --- Plantillas HTML para cada "Página" ---
+
+        const pageHome = `
+                <section id="home" class="flex items-center bg-white flex-grow"> <!-- flex-grow para empujar footer -->
+                    <div class="w-full px-6 md:px-12 lg:px-20 py-16 flex flex-col md:flex-row items-center">
+                        <!-- Columna de Texto -->
+                        <div class="md:w-1/2 lg:w-3/5 mb-10 md:mb-0">
+                            <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight mb-6">
+                                Repara. Reutiliza. Redefine.
+                            </h1>
+                            <p class="text-lg text-gray-600 mb-8 max-w-2xl">
+                                En Duradero Home & Life, combatimos la obsolescencia programada. Únete a nuestro movimiento por un consumo más consciente y descubre cómo dar una segunda vida a tus productos.
+                            </p>
+                            <a href="#" class="px-8 py-3 bg-green-600 text-white text-lg font-semibold rounded-lg shadow-md hover:bg-green-700 transition duration-300 nav-link" data-page="locator">
+                                Encuentra un Taller
+                            </a>
+                        </div>
+                        <!-- Columna de Imagen -->
+                        <div class="md:w-1/2 lg:w-2/5 flex justify-center">
+                            <img src="https://placehold.co/500x500/34D399/ffffff?text=Duradero" alt="Ilustración de productos siendo reparados" class="rounded-lg shadow-2xl">
+                        </div>
+                    </div>
+                </section>
+            `;
+
+        const pageCommitment = `
+                <section id="commitment" class="py-20 bg-gray-100">
+                    <div class="w-full px-6 md:px-12 lg:px-20 text-center">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">Nuestro Compromiso con la Durabilidad</h2>
+                        <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-16">
+                            Creemos en un futuro donde los productos están hechos para durar. Nuestro programa se basa en tres pilares fundamentales para apoyar la economía circular.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                            <!-- Pilar 1: Reparación -->
+                            <div class="bg-white p-8 rounded-lg shadow-lg">
+                                <h3 class="text-2xl font-semibold text-green-700 mb-4">Reparación Certificada</h3>
+                                <p class="text-gray-600">
+                                    Facilitamos el acceso a una red de talleres certificados que pueden reparar tus productos con garantía, extendiendo su vida útil y ahorrándote dinero.
+                                </p>
+                            </div>
+                            <!-- Pilar 2: Segunda Mano -->
+                            <div class="bg-white p-8 rounded-lg shadow-lg">
+                                <h3 class="text-2xl font-semibold text-green-700 mb-4">Consumo de Segunda Mano</h3>
+                                <p class="text-gray-600">
+                                    Promovemos la reutilización a través de alianzas con tiendas de segunda mano, donde puedes vender lo que ya no usas o encontrar tesoros pre-amados.
+                                </p>
+                            </div>
+                            <!-- Pilar 3: Diseño Duradero -->
+                            <div class="bg-white p-8 rounded-lg shadow-lg">
+                                <h3 class="text-2xl font-semibold text-green-700 mb-4">Diseño para Durar</h3>
+                                <p class="text-gray-600">
+                                    Aunque no los fabricamos, elegimos y promovemos marcas que comparten nuestra filosofía de crear productos robustos, modulares y fáciles de reparar.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+
+        const pageLocator = `
+                <section id="locator" class="py-20 bg-white">
+                    <div class="w-full px-6 md:px-12 lg:px-20">
+
+                        <!-- =========== Nueva Sección Gemini: Diagnóstico de Reparación =========== -->
+                        <div class="mb-16 p-8 bg-white rounded-lg shadow-lg max-w-3xl mx-auto border border-gray-200">
+                            <h3 class="text-2xl font-bold text-gray-900 text-center mb-4">
+                                Diagnóstico de Reparación Rápida ✨
+                            </h3>
+                            <p class="text-gray-600 text-center mb-6">
+                                ¿No estás seguro de qué le pasa a tu artículo? Describe el problema y obtén un diagnóstico de nuestra IA.
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <input type="text" id="repairItem" placeholder="Nombre del artículo (ej. 'Tostadora')" class="w-full px-4 py-2 text-base border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                                <input type="text" id="repairProblem" placeholder="Describe el problema (ej. 'No calienta')" class="w-full px-4 py-2 text-base border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            <button id="diagnoseButton" class="w-full px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition duration-300">
+                                Obtener Diagnóstico
+                            </button>
+                            <div id="diagnoseLoading" class="hidden text-center text-gray-600 mt-4">
+                                <p>Analizando... por favor espera.</p>
+                            </div>
+                            <div id="diagnoseResult" class="mt-6 p-4 bg-gray-50 rounded-lg border border-gray-200" style="display: none;">
+                                <!-- El resultado de la IA aparecerá aquí -->
+                            </div>
+                        </div>
+                        <!-- ===================================================================== -->
+
+                        <h2 class="text-3xl font-bold text-gray-900 text-center mb-4">Localizador de Recursos</h2>
+                        <p class="text-lg text-gray-600 max-w-3xl mx-auto text-center mb-12">
+                            Usa nuestro buscador para encontrar talleres de reparación y puntos de recogida asociados cerca de ti. Filtra por servicio, ciudad o nombre.
+                        </p>
+
+                        <!-- Barra de Búsqueda -->
+                        <div class="mb-8 max-w-2xl mx-auto">
+                            <input type="text" id="searchBox" placeholder="Buscar por servicio o ciudad (ej. 'Muebles', 'Madrid')..." class="w-full px-5 py-3 text-lg border-2 border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+
+                        <!-- Contenido: Lista y Mapa -->
+                        <div class="flex flex-col md:flex-row md:space-x-8 max-w-7xl mx-auto">
+
+                            <!-- Columna de Lista de Recursos -->
+                            <div class="md:w-1/2 lg:w-2/5 h-96 overflow-y-auto pr-2">
+                                <div id="resourceList">
+                                    <!-- Los recursos se insertarán aquí vía JS -->
+                                </div>
+                                <div id="noResults" class="hidden text-center text-gray-500 py-10">
+                                    <p class="text-lg font-semibold">No se encontraron resultados</p>
+                                    <p>Intenta con un término de búsqueda diferente.</p>
+                                </div>
+                            </div>
+
+                            <!-- Columna de Mapa (Simulación) -->
+                            <div class="md:w-1/2 lg:w-3/5 mt-8 md:mt-0 h-96">
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d194348.1422037168!2d-3.81961958616147!3d40.4378697587823!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1staller%20de%20reparacion!5e0!3m2!1ses!2ses!4v1678888888888!5m2!1ses!2ses"
+                                    width="100%"
+                                    height="100%"
+                                    style="border:0;"
+                                    allowfullscreen=""
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    class="rounded-lg shadow-lg">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+
+        const pageMarketplace = `
+                <section id="marketplace" class="py-20 bg-gray-50">
+                    <div class="w-full px-6 md:px-12 lg:px-20">
+                        <h2 class="text-3xl font-bold text-gray-900 text-center mb-4">Plataforma P2P de Compra-Venta</h2>
+                        <p class="text-lg text-gray-600 max-w-3xl mx-auto text-center mb-12">
+                            Dale una segunda vida a tus productos. Vende lo que ya no necesitas o encuentra artículos de segunda mano.
+                        </p>
+
+                        <!-- =========== Nueva Sección Gemini: Vender Artículo =========== -->
+                        <div class="mb-16 p-8 bg-white rounded-lg shadow-lg max-w-3xl mx-auto border border-gray-200">
+                            <h3 class="text-2xl font-bold text-gray-900 text-center mb-4">
+                                Vende tu Artículo con Ayuda de IA ✨
+                            </h3>
+                            <p class="text-gray-600 text-center mb-6">
+                                ¿No sabes cómo describir tu artículo? Deja que nuestra IA cree un título y descripción por ti.
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <input type="text" id="itemName" placeholder="Nombre del artículo (ej. 'Silla de madera')" class="w-full px-4 py-2 text-base border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                                <input type="text" id="itemCondition" placeholder="Estado (ej. 'Usado, buen estado')" class="w-full px-4 py-2 text-base border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            <button id="generateDescButton" class="w-full px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition duration-300">
+                                ✨ Generar Descripción
+                            </button>
+                            <div id="descLoading" class="hidden text-center text-gray-600 mt-4">
+                                <p>Generando... por favor espera.</p>
+                            </div>
+                            <div id="descResult" class="mt-6" style="display: none;">
+                                <h4 class="text-lg font-semibold text-gray-800">Título Sugerido:</h4>
+                                <p id="generatedTitle" class="mb-4 p-3 bg-gray-50 rounded-lg border border-gray-200"></p>
+                                <h4 class="text-lg font-semibold text-gray-800">Descripción Sugerida:</h4>
+                                <p id="generatedDesc" class="p-3 bg-gray-50 rounded-lg border border-gray-200 whitespace-pre-wrap"></p>
+                            </div>
+                        </div>
+                        <!-- =============================================================== -->
+
+                        <!-- Listado de Productos (Ejemplo) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+
+                            <!-- Producto 1 -->
+                            <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-shadow duration-300 hover:shadow-xl">
+                                <img src="https://placehold.co/600x400/E5E7EB/4B5563?text=Silla+Restaurada" alt="Silla Restaurada" class="w-full h-48 object-cover">
+                                <div class="p-6">
+                                    <h3 class="text-2xl font-semibold text-gray-800 mb-2">Silla de Comedor Restaurada</h3>
+                                    <p class="text-3xl font-bold text-green-700 mb-4">45€</p>
+                                    <p class="text-gray-600 text-sm mb-4">Vendido por: <span class="font-medium">Ana G.</span> (Madrid)</p>
+                                    <a href="#" class="w-full text-center px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition duration-300 block">
+                                        Contactar
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Producto 2 -->
+                            <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-shadow duration-300 hover:shadow-xl">
+                                <img src="https://placehold.co/600x400/E5E7EB/4B5563?text=Lámpara+Vintage" alt="Lámpara Vintage" class="w-full h-48 object-cover">
+                                <div class="p-6">
+                                    <h3 class="text-2xl font-semibold text-gray-800 mb-2">Lámpara de Pie Vintage</h3>
+                                    <p class="text-3xl font-bold text-green-700 mb-4">70€</p>
+                                    <p class="text-gray-600 text-sm mb-4">Vendido por: <span class="font-medium">Carlos R.</span> (Barcelona)</p>
+                                    <a href="#" class="w-full text-center px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition duration-300 block">
+                                        Contactar
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Producto 3 -->
+                            <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-shadow duration-300 hover:shadow-xl">
+                                <img src="https://placehold.co/600x400/E5E7EB/4B5563?text=Batidora+Pro" alt="Batidora" class="w-full h-48 object-cover">
+                                <div class="p-6">
+                                    <h3 class="text-2xl font-semibold text-gray-800 mb-2">Batidora Profesional (Usada)</h3>
+                                    <p class="text-3xl font-bold text-green-700 mb-4">90€</p>
+                                    <p class="text-gray-600 text-sm mb-4">Vendido por: <span class="font-medium">ReparaTodo</span> (Valencia)</p>
+                                    <a href="#" class="w-full text-center px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition duration-300 block">
+                                        Contactar
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+            `;
+
+        const pageImpact = `
+                <section id="impact" class="py-20 bg-green-700 text-white">
+                    <div class="w-full px-6 md:px-12 lg:px-20 text-center">
+                        <h2 class="text-3xl font-bold mb-4">Hacia un Impacto Cero Residuos</h2>
+                        <p class="text-lg text-green-100 max-w-3xl mx-auto mb-16">
+                            Cada reparación cuenta. Al elegir la durabilidad, estás contribuyendo activamente a un planeta más saludable y a una economía más justa.
+                        </p>
+
+                        <!-- Estadísticas de Impacto -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                            <div class="bg-white text-gray-900 p-8 rounded-lg shadow-lg">
+                                <div class="text-5xl font-bold text-green-600 mb-3">1,200+</div>
+                                <div class="text-xl font-semibold">Productos Reparados</div>
+                                <p class="text-gray-600 mt-2">...y contando, gracias a nuestra red de talleres.</p>
+                            </div>
+                            <div class="bg-white text-gray-900 p-8 rounded-lg shadow-lg">
+                                <div class="text-5xl font-bold text-green-600 mb-3">8.5 Ton</div>
+                                <div class="text-xl font-semibold">Residuos Evitados</div>
+                                <p class="text-gray-600 mt-2">...que no terminaron en vertederos este año.</p>
+                            </div>
+                            <div class="bg-white text-gray-900 p-8 rounded-lg shadow-lg">
+                                <div class="text-5xl font-bold text-green-600 mb-3">45%</div>
+                                <div class="text-xl font-semibold">Ahorro Promedio</div>
+                                <p class="text-gray-600 mt-2">...para los clientes que eligen reparar vs. reemplazar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+
+        // --- Datos Estáticos de Recursos (para la página Localizador) ---
+        const resources = [
+          {
+            id: 1,
+            name: "ReparaTodo Electro",
+            type: "Taller Certificado",
+            services: ["Electrodomésticos", "Televisores"],
+            city: "Madrid",
+            address: "Calle Falsa, 123, 28001 Madrid",
+          },
+          {
+            id: 2,
+            name: "Muebles Renueva",
+            type: "Taller Certificado",
+            services: ["Muebles", "Tapicería", "Madera"],
+            city: "Barcelona",
+            address: "Avenida Diagonal, 456, 08001 Barcelona",
+          },
+          {
+            id: 3,
+            name: "Segunda Vida Tech",
+            type: "Tienda Segunda Mano",
+            services: ["Móviles", "Ordenadores", "Electrodomésticos"],
+            city: "Valencia",
+            address: "Plaza del Ayuntamiento, 7, 46002 Valencia",
+          },
+          {
+            id: 4,
+            name: "El Rincón de la Costura",
+            type: "Taller Certificado",
+            services: ["Ropa", "Textiles", "Tapicería"],
+            city: "Sevilla",
+            address: "Calle Sierpes, 89, 41004 Sevilla",
+          },
+          {
+            id: 5,
+            name: "Arreglos Rápidos del Norte",
+            type: "Taller Certificado",
+            services: ["Electrodomésticos", "Herramientas"],
+            city: "Bilbao",
+            address: "Gran Vía, 33, 48009 Bilbao",
+          },
+          {
+            id: 6,
+            name: "ReciclaHogar",
+            type: "Punto de Recogida",
+            services: ["Muebles", "Electrodomésticos"],
+            city: "Madrid",
+            address: "Paseo de la Castellana, 100, 28046 Madrid",
+          },
+          {
+            id: 7,
+            name: "El Taller del Abuelo",
+            type: "Taller Certificado",
+            services: ["Muebles", "Juguetes", "Madera"],
+            city: "Barcelona",
+            address: "Carrer de Sants, 210, 08028 Barcelona",
+          },
+          {
+            id: 8,
+            name: "Vintage & Co.",
+            type: "Tienda Segunda Mano",
+            services: ["Ropa", "Muebles", "Decoración"],
+            city: "Valencia",
+            address: "Carrer de Colón, 15, 46004 Valencia",
+          },
+        ];
+
+        // --- Funciones para el Localizador ---
+
+        function renderList(items) {
+          const resourceList = document.getElementById("resourceList");
+          const noResultsMessage = document.getElementById("noResults");
+
+          if (!resourceList || !noResultsMessage) return;
+
+          resourceList.innerHTML = "";
+
+          if (items.length === 0) {
+            noResultsMessage.classList.remove("hidden");
+          } else {
+            noResultsMessage.classList.add("hidden");
+          }
+
+          items.forEach((item) => {
+            const element = document.createElement("div");
+            element.className =
+              "bg-white p-5 rounded-lg shadow border border-gray-200 mb-4 transition-transform transform hover:scale-[1.02]";
+            element.innerHTML = `
+                        <h3 class="font-bold text-lg text-green-700">${
+                          item.name
+                        }</h3>
+                        <p class="text-sm text-gray-500 font-medium">${
+                          item.type
+                        } - ${item.city}</p>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            ${item.services
+                              .map(
+                                (service) =>
+                                  `<span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">${service}</span>`
+                              )
+                              .join("")}
+                        </div>
+                        <p class="text-sm text-gray-600 mt-4">${
+                          item.address
+                        }</p>
+                    `;
+            resourceList.appendChild(element);
+          });
+        }
+
+        function filterResources() {
+          const searchBox = document.getElementById("searchBox");
+          if (!searchBox) return;
+
+          const query = searchBox.value.toLowerCase().trim();
+
+          const filtered = resources.filter((item) => {
+            const nameMatch = item.name.toLowerCase().includes(query);
+            const cityMatch = item.city.toLowerCase().includes(query);
+            const serviceMatch = item.services.some((s) =>
+              s.toLowerCase().includes(query)
+            );
+            return nameMatch || cityMatch || serviceMatch;
+          });
+
+          renderList(filtered);
+        }
+
+        function initializeLocator() {
+          // Esta función se llama CADA VEZ que se carga la página del localizador
+          // para volver a añadir los event listeners a los nuevos elementos del DOM.
+          const searchBox = document.getElementById("searchBox");
+          if (searchBox) {
+            searchBox.addEventListener("keyup", filterResources);
+          }
+
+          // --- NUEVO: Listener para el botón de diagnóstico Gemini ---
+          const diagnoseButton = document.getElementById("diagnoseButton");
+          if (diagnoseButton) {
+            diagnoseButton.addEventListener("click", handleDiagnosis);
+          }
+          // --------------------------------------------------------
+
+          // Carga inicial de la lista
+          renderList(resources);
+        }
+
+        // --- NUEVO: Funciones de la API de Gemini ---
+
+        /**
+         * Llama a la API de Gemini (Gemini 2.5 Flash) con reintentos.
+         * @param {string} userQuery - El prompt del usuario.
+         * @param {string} systemPrompt - La instrucción del sistema (opcional).
+         * @param {object} responseSchema - El esquema JSON para la respuesta (opcional).
+         * @param {number} retries - Número de reintentos.
+         * @returns {Promise<string|object>} - El texto o el objeto JSON de la respuesta.
+         */
+        async function callGemini(
+          userQuery,
+          systemPrompt = null,
+          responseSchema = null,
+          retries = 3
+        ) {
+          const apiKey = ""; // Dejar vacío, se gestiona en el entorno
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+          const payload = {
+            contents: [{ parts: [{ text: userQuery }] }],
+          };
+
+          if (systemPrompt) {
+            payload.systemInstruction = {
+              parts: [{ text: systemPrompt }],
+            };
+          }
+
+          if (responseSchema) {
+            payload.generationConfig = {
+              responseMimeType: "application/json",
+              responseSchema: responseSchema,
+            };
+          }
+
+          for (let i = 0; i < retries; i++) {
+            try {
+              const response = await fetch(apiUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+              });
+
+              if (!response.ok) {
+                throw new Error(`Error HTTP: ${response.status}`);
+              }
+
+              const result = await response.json();
+              const candidate = result.candidates?.[0];
+
+              if (candidate && candidate.content?.parts?.[0]?.text) {
+                const text = candidate.content.parts[0].text;
+                if (responseSchema) {
+                  return JSON.parse(text); // Devuelve el objeto JSON
+                }
+                return text; // Devuelve el texto plano
+              } else {
+                throw new Error("Respuesta de API inesperada o vacía.");
+              }
+            } catch (error) {
+              console.error(`Intento ${i + 1} fallido:`, error.message);
+              if (i === retries - 1) {
+                throw error; // Lanza el error final después de todos los reintentos
+              }
+              // Espera exponencial
+              await new Promise((res) =>
+                setTimeout(res, 1000 * Math.pow(2, i))
+              );
+            }
+          }
+        }
+
+        /**
+         * Maneja el clic del botón de diagnóstico.
+         */
+        async function handleDiagnosis() {
+          const item = document.getElementById("repairItem").value;
+          const problem = document.getElementById("repairProblem").value;
+          const loading = document.getElementById("diagnoseLoading");
+          const resultDiv = document.getElementById("diagnoseResult");
+
+          if (!item || !problem) {
+            resultDiv.innerHTML =
+              '<p class="text-red-600 font-medium">Por favor, rellena ambos campos: artículo y problema.</p>';
+            resultDiv.style.display = "block";
+            return;
+          }
+
+          loading.style.display = "block";
+          resultDiv.style.display = "none";
+
+          const systemPrompt =
+            "Eres un experto en reparación de electrodomésticos, muebles y aparatos electrónicos. Proporciona un diagnóstico breve y útil (en 1-2 párrafos) en español. Explica la causa probable del problema y si parece ser una reparación sencilla (DIY) o si requiere un técnico profesional.";
+          const userQuery = `Mi artículo es una/un "${item}". El problema es: "${problem}". ¿Cuál es el diagnóstico probable y la dificultad de la reparación?`;
+
+          try {
+            const responseText = await callGemini(userQuery, systemPrompt);
+            resultDiv.innerHTML = responseText.replace(/\n/g, "<br>"); // Mantener saltos de línea
+            resultDiv.style.display = "block";
+          } catch (error) {
+            console.error("Error al llamar a Gemini (Diagnóstico):", error);
+            resultDiv.innerHTML =
+              '<p class="text-red-600 font-medium">Lo sentimos, no se pudo obtener un diagnóstico en este momento. Inténtalo de nuevo más tarde.</p>';
+            resultDiv.style.display = "block";
+          } finally {
+            loading.style.display = "none";
+          }
+        }
+
+        /**
+         * Maneja el clic del botón de generar descripción.
+         */
+        async function handleDescription() {
+          const name = document.getElementById("itemName").value;
+          const condition = document.getElementById("itemCondition").value;
+          const loading = document.getElementById("descLoading");
+          const resultDiv = document.getElementById("descResult");
+          const titleEl = document.getElementById("generatedTitle");
+          const descEl = document.getElementById("generatedDesc");
+
+          if (!name || !condition) {
+            resultDiv.style.display = "block";
+            titleEl.innerHTML = "";
+            descEl.innerHTML =
+              '<p class="text-red-600 font-medium">Por favor, rellena ambos campos: nombre y estado.</p>';
+            return;
+          }
+
+          loading.style.display = "block";
+          resultDiv.style.display = "none";
+
+          const systemPrompt =
+            "Eres un experto en marketing y redacción publicitaria para plataformas de segunda mano (P2P) como Wallapop o Vinted. Genera una respuesta en español. El usuario te dará un artículo y su estado.";
+          const userQuery = `Artículo: "${name}", Estado: "${condition}"`;
+
+          const schema = {
+            type: "OBJECT",
+            properties: {
+              title: {
+                type: "STRING",
+                description: "Un título corto y atractivo para el anuncio.",
+              },
+              description: {
+                type: "STRING",
+                description:
+                  "Una descripción persuasiva (3-4 frases) destacando el estado y el valor del artículo.",
+              },
+            },
+            required: ["title", "description"],
+          };
+
+          try {
+            const responseJson = await callGemini(
+              userQuery,
+              systemPrompt,
+              schema
+            );
+            titleEl.textContent = responseJson.title;
+            descEl.textContent = responseJson.description;
+            resultDiv.style.display = "block";
+          } catch (error) {
+            console.error("Error al llamar a Gemini (Descripción):", error);
+            titleEl.innerHTML = "";
+            descEl.innerHTML =
+              '<p class="text-red-600 font-medium">Lo sentimos, no se pudo generar una descripción en este momento. Inténtalo de nuevo más tarde.</p>';
+            resultDiv.style.display = "block";
+          } finally {
+            loading.style.display = "none";
+          }
+        }
+
+        /**
+         * Inicializa los listeners de la página Marketplace.
+         */
+        function initializeMarketplace() {
+          const generateButton = document.getElementById("generateDescButton");
+          if (generateButton) {
+            generateButton.addEventListener("click", handleDescription);
+          }
+        }
+
+        // --- Router / Navegador ---
+        function navigateTo(page) {
+          // Cargar el contenido de la página
+          switch (page) {
+            case "home":
+              contentArea.innerHTML = pageHome;
+              break;
+            case "commitment":
+              contentArea.innerHTML = pageCommitment;
+              break;
+            case "locator":
+              contentArea.innerHTML = pageLocator;
+              initializeLocator(); // Importante: Inicializar JS del localizador
+              break;
+            case "marketplace":
+              contentArea.innerHTML = pageMarketplace;
+              initializeMarketplace(); // <--- NUEVO
+              break;
+            case "impact":
+              contentArea.innerHTML = pageImpact;
+              break;
+            default:
+              contentArea.innerHTML = pageHome;
+          }
+
+          // Actualizar la clase 'active' en los enlaces de navegación
+          navLinks.forEach((link) => {
+            link.classList.remove("active");
+            if (link.dataset.page === page) {
+              link.classList.add("active");
+            }
+          });
+
+          // Ocultar menú móvil después de la navegación
+          mobileMenu.classList.add("hidden");
+
+          // Asegurarse de que la página se vea desde arriba
+          window.scrollTo(0, 0);
+        }
+
+        // --- Event Listeners Globales ---
+
+        // Listener para el menú móvil
+        menuButton.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+        });
+
+        // Listeners para todos los enlaces de navegación (desktop, móvil y logo)
+        document.body.addEventListener("click", function (e) {
+          // Usamos delegación de eventos en el body
+          const targetLink = e.target.closest(".nav-link");
+
+          if (targetLink && targetLink.dataset.page) {
+            e.preventDefault(); // Prevenir el comportamiento por defecto del enlace
+            const page = targetLink.dataset.page;
+            navigateTo(page);
+          }
+        });
+
+        // Carga inicial de la página de "Inicio"
+        navigateTo("home");
+      });
+    </script>
+  </body>
+</html>
